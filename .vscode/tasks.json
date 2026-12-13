@@ -1,0 +1,17 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install lucide-react",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install",
+				"lucide-react"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

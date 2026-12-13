@@ -1,65 +1,277 @@
-import Image from "next/image";
+﻿import Image from "next/image";
+import { ArrowUpRight, Globe } from "lucide-react";
+import { FaFileExcel, FaFilePowerpoint, FaFileWord, FaGithub, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
+import {
+  SiC, SiCplusplus, SiFramer, SiGit, SiGithub, SiGooglegemini, SiJavascript, SiNextdotjs, SiPython,
+  SiRadixui, SiReact, SiShadcnui, SiTailwindcss, SiTypescript, SiVercel,
+} from "react-icons/si";
+import type { IconType } from "react-icons";
+import { achievements, education, email, experiences, github, instagram, linkedin, nav, projects, youtube } from "./data";
+import { CommandMenu, ScrollToTop, ThemeToggle, type CommandItem } from "./ui";
+
+const stack: { group: string; items: [string, IconType][] }[] = [
+  {
+    group: "Languages",
+    items: [["TypeScript", SiTypescript], ["JavaScript", SiJavascript], ["Python", SiPython], ["C", SiC], ["C++", SiCplusplus]],
+  },
+  {
+    group: "Frontend",
+    items: [["Next.js", SiNextdotjs], ["React", SiReact], ["Tailwind CSS", SiTailwindcss], ["shadcn/ui", SiShadcnui], ["Radix UI", SiRadixui], ["Framer Motion", SiFramer]],
+  },
+  { group: "AI", items: [["Google Gemini", SiGooglegemini], ["Vercel AI SDK", SiVercel]] },
+  { group: "Tools & Cloud", items: [["Vercel", SiVercel], ["Git", SiGit], ["GitHub", SiGithub]] },
+  { group: "Productivity", items: [["Microsoft Word", FaFileWord], ["Microsoft Excel", FaFileExcel], ["Microsoft PowerPoint", FaFilePowerpoint]] },
+];
+
+const socials = [
+  { href: github, label: "GitHub", Icon: FaGithub },
+  { href: linkedin, label: "LinkedIn", Icon: FaLinkedin },
+  { href: instagram, label: "Instagram", Icon: FaInstagram },
+  { href: youtube, label: "YouTube", Icon: FaYoutube },
+];
+
+const commands: CommandItem[] = [
+  ...nav.map((n) => ({ ...n, group: "Sections" })),
+  ...projects.map((p) => ({ label: p.title, group: "Projects", href: p.live ?? p.repo ?? "#projects" })),
+  ...socials.map((s) => ({ label: s.label, group: "Links", href: s.href })),
+  { label: "Email", group: "Links", href: `mailto:${email}` },
+];
+
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
+const muted = "text-zinc-600 dark:text-zinc-400";
+
+function Row({ children, className = "", inner = "" }: { children?: React.ReactNode; className?: string; inner?: string }) {
+  return (
+    <div className={`border-b border-(--line) ${className}`}>
+      <div className={`cross relative mx-auto max-w-5xl border-x border-(--line) ${inner}`}>{children}</div>
+    </div>
+  );
+}
+
+function Section({ id, title, count, flush, children }: { id: string; title: string; count?: number; flush?: boolean; children: React.ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-16">
+      <Row inner="bg-hatch h-4" />
+      <Row inner="px-5 py-1">
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          {title}
+          {count !== undefined && <sup className="ml-1 text-base font-normal text-zinc-500">({count})</sup>}
+        </h2>
+      </Row>
+      <Row inner="bg-hatch h-8" />
+      <Row inner={flush ? "" : "p-5"}>{children}</Row>
+    </section>
+  );
+}
+
+function Tags({ tags }: { tags: string[] }) {
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {tags.map((t) => (
+        <span key={t} className="rounded-md border border-(--line) bg-zinc-50 px-2 py-0.5 font-mono text-xs text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">
+          {t}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            Reinhart Barus
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-white text-zinc-900 selection:bg-zinc-200 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:bg-zinc-800">
+      <Row className="sticky top-0 z-20 bg-white/80 backdrop-blur dark:bg-zinc-950/80" inner="flex items-center justify-between px-5 py-4">
+        <a href="#" className="font-medium">@reinhartb</a>
+        <div className="flex items-center gap-4">
+          <nav className="hidden gap-4 lg:flex">
+            {nav.map((n) => (
+              <a key={n.href} href={n.href} className="hover:text-zinc-500">{n.label}</a>
+            ))}
+          </nav>
+          <CommandMenu items={commands} />
+          <span className="text-zinc-300 dark:text-zinc-700">|</span>
+          <ThemeToggle />
+        </div>
+      </Row>
+
+      <main>
+        <Row inner="px-5 pt-12 pb-5 space-y-6">
+          <div>
+            <p className="text-2xl sm:text-3xl">Hey, I&apos;m Reinhart</p>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Tech Enthusiast</h1>
+          </div>
+          <p className={muted}>An Automation Engineering student at Diponegoro University who enjoys creating practical tools that solve real-world problems.</p>
+        </Row>
+
+        <Section id="about" title="About Me.">
+          <ul className={`list-disc space-y-2 pl-5 leading-relaxed marker:text-zinc-400 ${muted}`}>
+            <li>I study Automation Engineering Technology at Diponegoro University, and I like turning the small hassles of campus life, from exam schedules to lab assignments, into tools that make things easier.</li>
+            <li>I mostly build with Next.js and TypeScript, style with Tailwind CSS, and deploy on Vercel.</li>
+            <li>My work goes beyond the web too: for my Physics practical exam, I built a Smart Parking System hardware prototype.</li>
+            <li>I&apos;m a clear communicator who meets deadlines and works well with others, whether on projects or in student organizations.</li>
+            <li>Areas of interest: front-end and back-end development, UI/UX, AI, and machine learning.</li>
+          </ul>
+        </Section>
+
+        <Section id="experience" title="Experiences.">
+          <div className="space-y-8">
+            {experiences.map((e) => (
+              <div key={e.org}>
+                <div className="flex items-start justify-between gap-4">
+                  <h3 className="flex items-center gap-3 font-semibold">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-zinc-400" />
+                    {e.org}
+                  </h3>
+                  <span className="shrink-0 font-mono text-sm text-zinc-500 max-sm:hidden">{e.date}</span>
+                </div>
+                {e.roles.map((r) => (
+                  <div key={r.title} className="mt-4 flex gap-3">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-(--line)">
+                      <r.icon className="h-4 w-4 text-zinc-500" />
+                    </span>
+                    <div className="space-y-3 border-l border-(--line) pl-4">
+                      <div>
+                        <h4 className="font-medium">{r.title}</h4>
+                        <p className="font-mono text-sm text-zinc-500">{r.meta}</p>
+                      </div>
+                      {r.desc && <p className={`font-mono text-sm leading-relaxed ${muted}`}>{r.desc}</p>}
+                      {r.points && (
+                        <ul className={`list-disc space-y-1 pl-4 font-mono text-sm leading-relaxed marker:text-zinc-400 ${muted}`}>
+                          {r.points.map((p) => <li key={p}>{p}</li>)}
+                        </ul>
+                      )}
+                      {r.tags && <Tags tags={r.tags} />}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
+            <div className="space-y-4 border-t border-(--line) pt-6">
+              <h3 className="font-semibold">Education</h3>
+              {education.map((e) => (
+                <div key={e.title} className="flex flex-col justify-between gap-1 sm:flex-row">
+                  <div>
+                    <h4>{e.title}</h4>
+                    <p className="font-mono text-sm text-zinc-500">{e.org}</p>
+                  </div>
+                  <p className="font-mono text-sm whitespace-nowrap text-zinc-500">{e.date}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        <Section id="projects" title="Projects." count={projects.length} flush>
+          <div className="grid gap-px bg-(--line) sm:grid-cols-2">
+            {projects.map((p) => (
+              <div key={p.title} className="flex flex-col gap-3 bg-white p-5 transition-colors hover:bg-zinc-50 dark:bg-zinc-950 dark:hover:bg-zinc-900/60">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="font-semibold">{p.title}</h3>
+                  <div className="flex gap-2 text-zinc-500">
+                    {p.live && (
+                      <a href={p.live} {...ext} aria-label={`${p.title} website`} className="hover:text-zinc-900 dark:hover:text-zinc-100">
+                        <Globe className="h-4 w-4" />
+                      </a>
+                    )}
+                    {p.repo && (
+                      <a href={p.repo} {...ext} aria-label={`${p.title} on GitHub`} className="hover:text-zinc-900 dark:hover:text-zinc-100">
+                        <FaGithub className="h-4 w-4" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <p className={`flex-1 font-mono text-sm leading-relaxed ${muted}`}>{p.desc}</p>
+                <Tags tags={p.tags} />
+              </div>
+            ))}
+          </div>
+          <a href={github} {...ext} className="flex items-center justify-center gap-1 border-t border-(--line) p-4 font-mono text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+            More on GitHub <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </Section>
+
+        <Section id="github" title="GitHub Contributions.">
+          <a href={github} {...ext} className="block overflow-x-auto">
+            <Image src="https://ghchart.rshah.org/ReintB" alt="ReintB GitHub contribution graph" width={720} height={112} unoptimized className="h-auto w-full min-w-160 dark:opacity-80 dark:invert dark:hue-rotate-180" />
+          </a>
+        </Section>
+
+        <Section id="achievements" title="Certifications & Achievements." count={achievements.length} flush>
+          <ul>
+            {achievements.map((a) => (
+              <li key={a.title} className="flex items-center justify-between gap-4 border-b border-(--line) p-5 last:border-b-0">
+                <span className="flex items-center gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-(--line)">
+                    <a.icon className="h-4 w-4 text-zinc-500" />
+                  </span>
+                  {a.title}
+                </span>
+                <span className="shrink-0 font-mono text-sm text-zinc-500">{a.date}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="stack" title="Technologies I Use." flush>
+          <p className={`border-b border-(--line) p-5 ${muted}`}>These are the tools and technologies I reach for most often in my projects:</p>
+          {stack.map(({ group, items }) => (
+            <div key={group} className="grid border-b border-(--line) last:border-b-0 sm:grid-cols-[13rem_1fr]">
+              <h3 className="border-(--line) px-5 pt-4 font-mono text-sm sm:border-r sm:py-5">{group}</h3>
+              <div className="flex flex-wrap gap-2 p-5">
+                {items.map(([name, Icon]) => (
+                  <span key={name} className="flex items-center gap-2 rounded-md border border-(--line) bg-zinc-50 px-2.5 py-1 font-mono text-sm dark:bg-zinc-900">
+                    <Icon className="h-3.5 w-3.5" /> {name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </Section>
+
+        <Section id="contact" title="Contact Me.">
+          <p className={`mb-5 max-w-xl ${muted}`}>
+            I&apos;m always happy to hear about new opportunities and exciting projects. Got an idea to share, or simply want to say hello? Drop me a message at{" "}
+            <a className="text-zinc-900 underline dark:text-zinc-100" href={`mailto:${email}`}>{email}</a>
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <div className="flex gap-3">
+            {socials.map(({ href, label, Icon }) => (
+              <a key={label} href={href} {...ext} aria-label={label} className="rounded-full border border-(--line) p-2.5 transition-colors hover:bg-zinc-950 hover:text-zinc-50 dark:hover:bg-zinc-100 dark:hover:text-zinc-950">
+                <Icon className="h-4 w-4" />
+              </a>
+            ))}
+          </div>
+        </Section>
       </main>
+
+      <footer>
+        <Row inner="bg-hatch h-8" />
+        <Row inner="grid gap-8 p-5 sm:grid-cols-[1fr_auto_auto] sm:gap-16">
+          <div>
+            <p className="font-medium">@reinhartb</p>
+            <p className="mt-1 text-sm text-zinc-500">Automation Engineering · Tech Enthusiast</p>
+          </div>
+          <div>
+            <p className="mb-3 font-mono text-xs text-zinc-500 uppercase">Links</p>
+            <ul className="space-y-1.5 text-sm">
+              {nav.map((n) => (
+                <li key={n.href}><a href={n.href} className="hover:text-zinc-500">{n.label}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="mb-3 font-mono text-xs text-zinc-500 uppercase">Social</p>
+            <ul className="space-y-1.5 text-sm">
+              {socials.map((s) => (
+                <li key={s.label}><a href={s.href} {...ext} className="hover:text-zinc-500">{s.label}</a></li>
+              ))}
+              <li><a href={`mailto:${email}`} className="hover:text-zinc-500">Email</a></li>
+            </ul>
+          </div>
+        </Row>
+        <Row inner="p-5 font-mono text-xs text-zinc-500">
+          <span>© {new Date().getFullYear()} Reinhart Barus</span>
+        </Row>
+      </footer>
+      <ScrollToTop />
     </div>
   );
 }
