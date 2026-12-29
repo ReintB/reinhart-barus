@@ -199,12 +199,12 @@ export default function Home() {
         </Section>
 
         <Section id="projects" title="Projects." count={projects.length} flush>
-          {projects.filter((p) => p.image).map((p) => (
-            <div key={p.title} data-measure className="grid border-b border-(--line) transition-colors hover:bg-zinc-500/5 sm:grid-cols-2">
-              <a href={p.live} {...ext} aria-hidden tabIndex={-1} className="border-(--line) max-sm:border-b sm:border-r">
-                <Image src={p.image!} alt="" width={1200} height={750} sizes="(min-width: 640px) 512px, 100vw" className="h-full w-full object-cover object-top" />
+          {projects.filter((p) => p.image).map((p, i) => (
+            <div key={p.title} data-measure className="group grid border-b border-(--line) transition-colors hover:bg-zinc-500/5 sm:grid-cols-2">
+              <a href={p.live} {...ext} aria-hidden tabIndex={-1} className={`border-(--line) p-5 sm:p-6 ${i % 2 ? "sm:order-last sm:border-l" : "sm:border-r"}`}>
+                <Image src={p.image!} alt="" width={1200} height={750} sizes="(min-width: 640px) 464px, 100vw" className="w-full rounded-lg border border-(--line) grayscale transition-[filter] duration-500 group-focus-within:filter-none group-hover:filter-none dark:brightness-75" />
               </a>
-              <div className="flex flex-col gap-3 p-5">
+              <div className="flex flex-col gap-3 p-5 max-sm:pt-0 sm:p-6">
                 <ProjectBody p={p} />
               </div>
             </div>
