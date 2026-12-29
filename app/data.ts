@@ -1,4 +1,4 @@
-import { Award, Bot, Code2, Trophy, Users, type LucideIcon } from "lucide-react";
+import { Award, Bot, Code2, GraduationCap, School, Trophy, Users, type LucideIcon } from "lucide-react";
 
 export const site = "https://reinhartbarus.vercel.app";
 export const cv = "/Reinhart-Barus-CV.pdf";
@@ -17,57 +17,42 @@ export const nav = [
   { label: "Contact", href: "#contact" },
 ];
 
-type Role = { title: string; meta: string; icon: LucideIcon; desc?: string; points?: string[]; tags?: string[] };
+export type Entry = { title: string; org?: string; date: string; icon: LucideIcon; desc?: string; points?: string[]; tags?: string[] };
 
-export const experiences: { org: string; date: string; roles: Role[] }[] = [
+export const experiences: Entry[] = [
   {
-    org: "Diponegoro University",
+    title: "Teaching Assistant — Algorithms & Programming",
+    org: "Diponegoro University · Part-time",
     date: "2026 – Present",
-    roles: [
-      {
-        title: "Teaching Assistant — Algorithms & Programming",
-        meta: "Part-time · 2026 – Present",
-        icon: Code2,
-        desc: "Support students in weekly Algorithms & Programming lab sessions by walking them through key concepts, helping them debug their code, and reviewing their lab work.",
-        tags: ["Algorithms", "Programming", "Mentoring"],
-      },
-    ],
+    icon: Code2,
+    desc: "Support students in weekly Algorithms & Programming lab sessions by walking them through key concepts, helping them debug their code, and reviewing their lab work.",
+    tags: ["Algorithms", "Programming", "Mentoring"],
   },
   {
-    org: "PRMK SV Undip",
+    title: "Junior Staff — Public Relations",
+    org: "PRMK SV Undip · Organization",
     date: "Feb 2026 – Present",
-    roles: [
-      {
-        title: "Junior Staff — Public Relations",
-        meta: "Organization · Feb 2026 – Present",
-        icon: Users,
-        points: [
-          "Led Guyub Eksternal as Project Officer, a joint event between PRMK SV Undip and UKM Katolik Albertus Magnus UPNVYK.",
-          "Recognized as Staff of the Month (SOTM) in the Public Relations division for October 2026.",
-        ],
-        tags: ["Public Relations", "Event Management", "Teamwork"],
-      },
+    icon: Users,
+    points: [
+      "Led Guyub Eksternal as Project Officer, a joint event between PRMK SV Undip and UKM Katolik Albertus Magnus UPNVYK.",
+      "Recognized as Staff of the Month (SOTM) in the Public Relations division for October 2026.",
     ],
+    tags: ["Public Relations", "Event Management", "Teamwork"],
   },
   {
-    org: "HIMATRO — Automation Engineering Technology Student Association",
+    title: "Junior Staff — Robotics, Program Division",
+    org: "HIMATRO, Automation Engineering Technology Student Association · Biro Arsybuana",
     date: "May 2026 – Present",
-    roles: [
-      {
-        title: "Junior Staff — Robotics, Program Division",
-        meta: "Biro Arsybuana · May 2026 – Present",
-        icon: Bot,
-        points: [
-          "Won 3rd Place in the Transporter Robot Competition (University Category) at Elektro Expo POLINES 2026.",
-          "Received the Best Presentation and Robot Showcase Award (Creative Robot Category) at Unlimited 2026.",
-        ],
-        tags: ["Robotics", "Program Planning"],
-      },
+    icon: Bot,
+    points: [
+      "Won 3rd Place in the Transporter Robot Competition (University Category) at Elektro Expo POLINES 2026.",
+      "Received the Best Presentation and Robot Showcase Award (Creative Robot Category) at Unlimited 2026.",
     ],
+    tags: ["Robotics", "Program Planning"],
   },
 ];
 
-export const achievements = [
+export const achievements: Entry[] = [
   { title: "3rd Place — Transporter Robot Competition, Elektro Expo POLINES", date: "2026", icon: Trophy },
   { title: "Best Presentation and Robot Showcase Award — Creative Robot Category, Unlimited", date: "2026", icon: Trophy },
   { title: "LKMM-TD Sekolah Vokasi Undip", date: "2026", icon: Award },
@@ -81,16 +66,18 @@ export const achievements = [
   { title: "IT Preneur Education", date: "Jun 2022", icon: Award },
 ];
 
-export const education: { title: string; org: string; date: string; points?: string[] }[] = [
+export const education: Entry[] = [
   {
     title: "Applied Bachelor in Automation Engineering Technology",
     org: "Diponegoro University",
     date: "Aug 2025 – Present",
+    icon: GraduationCap,
   },
   {
     title: "High School Diploma",
     org: "SMA Santa Maria 1 Bandung",
     date: "Jul 2022 – Jul 2025",
+    icon: School,
     points: [
       "Focus subjects: Advanced Mathematics, Advanced English, Physics, Informatics, and Economics.",
       "Assistant for the Coding and AI/Machine Learning extracurricular.",
