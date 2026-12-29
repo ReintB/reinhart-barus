@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { site } from "./data";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,6 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site),
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", siteName: "Reinhart Barus" },
+  twitter: { card: "summary_large_image" },
   title: "Reinhart Barus (@reinhartb)",
   description: "Portfolio of Reinhart Barus, Automation Engineering student and tech enthusiast.",
 };

@@ -1,5 +1,7 @@
 import { Award, Bot, Code2, Trophy, Users, type LucideIcon } from "lucide-react";
 
+export const site = "https://reinhartbarus.vercel.app";
+export const cv = "/Reinhart-Barus-CV.pdf";
 export const email = "reintbarus@gmail.com";
 export const github = "https://github.com/ReintB";
 export const linkedin = "https://www.linkedin.com/in/reinhartbarus/";
@@ -97,32 +99,35 @@ export const education: { title: string; org: string; date: string; points?: str
   },
 ];
 
-export type Project = { title: string; desc: string; tags: string[]; live?: string; repo?: string };
+export type Project = { title: string; desc: string; tags: string[]; live?: string; repo?: string; image?: string };
 
 export const projects: Project[] = [
-  {
-    title: "Jadwal Misa Gereja Katolik",
-    desc: "A volunteer redesign prototype for jadwalmisa.id that helps Catholics in Indonesia find Mass schedules by church name, province, or city.",
-    tags: ["Next.js", "Vercel"],
-    live: "https://jadwalmisagerejakatolikindonesia.vercel.app/",
-  },
-  {
-    title: "KJA Lentera Neraca",
-    desc: "A concept website for a fictional accounting firm, with an interactive simulation that shows how each receipt changes the income statement and balance sheet.",
-    tags: ["Next.js", "Vercel"],
-    live: "https://kantorjasaakuntan.vercel.app/",
-  },
   {
     title: "Patra Energy Solution",
     desc: "A company website for an Indonesian oil & gas training provider, presenting its public and in-house training programs with easy contact via WhatsApp.",
     tags: ["Next.js", "Vercel"],
     live: "https://patraenergysolution.com/",
+    image: "/projects/patra-energy-solution.webp",
   },
   {
     title: "Reint Bakery",
     desc: "An online storefront for a Bandung home bakery, featuring a bread and Christmas cookie menu, WhatsApp ordering, and a feedback form delivered by email.",
     tags: ["Next.js", "Vercel"],
     live: "https://reint-bakery.vercel.app/",
+    image: "/projects/reint-bakery.webp",
+  },
+  {
+    title: "Jadwal Misa Gereja Katolik",
+    desc: "A volunteer redesign prototype for jadwalmisa.id that helps Catholics in Indonesia find Mass schedules by church name, province, or city.",
+    tags: ["Next.js", "Vercel"],
+    live: "https://jadwalmisagerejakatolikindonesia.vercel.app/",
+    image: "/projects/jadwal-misa.webp",
+  },
+  {
+    title: "KJA Lentera Neraca",
+    desc: "A concept website for a fictional accounting firm, with an interactive simulation that shows how each receipt changes the income statement and balance sheet.",
+    tags: ["Next.js", "Vercel"],
+    live: "https://kantorjasaakuntan.vercel.app/",
   },
   {
     title: "dipSchedule",

@@ -1,14 +1,14 @@
 ﻿import Image from "next/image";
-import { ArrowUpRight, Globe } from "lucide-react";
+import { ArrowUpRight, Download, Globe } from "lucide-react";
 import { FaFileExcel, FaFilePowerpoint, FaFileWord, FaGithub, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
 import {
   SiC, SiCplusplus, SiFramer, SiGit, SiGithub, SiGooglegemini, SiJavascript, SiNextdotjs, SiPython,
   SiRadixui, SiReact, SiShadcnui, SiTailwindcss, SiTypescript, SiVercel,
 } from "react-icons/si";
 import type { IconType } from "react-icons";
-import { achievements, education, email, experiences, github, instagram, linkedin, nav, projects, youtube } from "./data";
+import { achievements, cv, education, email, experiences, github, instagram, linkedin, nav, projects, youtube, type Project } from "./data";
 import { Ruler } from "./ruler";
-import { CommandMenu, ScrollToTop, ThemeToggle, type CommandItem } from "./ui";
+import { CommandMenu, MobileNav, ScrollToTop, ThemeToggle, type CommandItem } from "./ui";
 
 const stack: { group: string; items: [string, IconType][] }[] = [
   {
@@ -35,6 +35,7 @@ const commands: CommandItem[] = [
   ...nav.map((n) => ({ ...n, group: "Sections" })),
   ...projects.map((p) => ({ label: p.title, group: "Projects", href: p.live ?? p.repo ?? "#projects" })),
   ...socials.map((s) => ({ label: s.label, group: "Links", href: s.href })),
+  { label: "Download CV", group: "Links", href: cv },
   { label: "Email", group: "Links", href: `mailto:${email}` },
 ];
 
@@ -77,6 +78,30 @@ function Tags({ tags }: { tags: string[] }) {
   );
 }
 
+function ProjectBody({ p }: { p: Project }) {
+  return (
+    <>
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="font-semibold">{p.title}</h3>
+        <div className="flex gap-2 text-zinc-500">
+          {p.live && (
+            <a href={p.live} {...ext} aria-label={`${p.title} website`} className="hover:text-zinc-900 dark:hover:text-zinc-100">
+              <Globe className="h-4 w-4" />
+            </a>
+          )}
+          {p.repo && (
+            <a href={p.repo} {...ext} aria-label={`${p.title} on GitHub`} className="hover:text-zinc-900 dark:hover:text-zinc-100">
+              <FaGithub className="h-4 w-4" />
+            </a>
+          )}
+        </div>
+      </div>
+      <p className={`flex-1 font-mono text-sm leading-relaxed ${muted}`}>{p.desc}</p>
+      <Tags tags={p.tags} />
+    </>
+  );
+}
+
 export default function Home() {
   return (
     <div className="relative isolate min-h-screen overflow-x-clip bg-white xl:pt-6 text-zinc-900 selection:bg-zinc-200 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:bg-zinc-800">
@@ -84,7 +109,7 @@ export default function Home() {
       <Ruler />
       <Row className="sticky top-0 z-20 xl:top-6 bg-white/80 backdrop-blur dark:bg-zinc-950/80" inner="flex items-center justify-between px-5 py-4">
         <a href="#" className="font-medium">@reinhartb</a>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 lg:gap-4">
           <nav className="hidden gap-4 lg:flex">
             {nav.map((n) => (
               <a key={n.href} href={n.href} className="hover:text-zinc-500">{n.label}</a>
@@ -93,6 +118,7 @@ export default function Home() {
           <CommandMenu items={commands} />
           <span className="text-zinc-300 dark:text-zinc-700">|</span>
           <ThemeToggle />
+          <MobileNav items={nav} />
         </div>
       </Row>
 
@@ -103,6 +129,10 @@ export default function Home() {
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Tech Enthusiast</h1>
           </div>
           <p className={muted}>An Automation Engineering student at Diponegoro University who enjoys creating practical tools that solve real-world problems.</p>
+          <a href={cv} download className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-zinc-50 transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-300">
+            <Download className="h-4 w-4" /> Download CV
+            <span className="font-mono text-xs font-normal opacity-70">PDF, Indonesian</span>
+          </a>
         </Row>
 
         <Section id="about" title="About Me.">
@@ -169,26 +199,20 @@ export default function Home() {
         </Section>
 
         <Section id="projects" title="Projects." count={projects.length} flush>
+          {projects.filter((p) => p.image).map((p) => (
+            <div key={p.title} data-measure className="grid border-b border-(--line) transition-colors hover:bg-zinc-500/5 sm:grid-cols-2">
+              <a href={p.live} {...ext} aria-hidden tabIndex={-1} className="border-(--line) max-sm:border-b sm:border-r">
+                <Image src={p.image!} alt="" width={1200} height={750} sizes="(min-width: 640px) 512px, 100vw" className="h-full w-full object-cover object-top" />
+              </a>
+              <div className="flex flex-col gap-3 p-5">
+                <ProjectBody p={p} />
+              </div>
+            </div>
+          ))}
           <div className="grid sm:grid-cols-2">
-            {projects.map((p) => (
+            {projects.filter((p) => !p.image).map((p) => (
               <div key={p.title} data-measure className="flex flex-col gap-3 border-b border-(--line) p-5 transition-colors hover:bg-zinc-500/5 sm:odd:border-r">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-semibold">{p.title}</h3>
-                  <div className="flex gap-2 text-zinc-500">
-                    {p.live && (
-                      <a href={p.live} {...ext} aria-label={`${p.title} website`} className="hover:text-zinc-900 dark:hover:text-zinc-100">
-                        <Globe className="h-4 w-4" />
-                      </a>
-                    )}
-                    {p.repo && (
-                      <a href={p.repo} {...ext} aria-label={`${p.title} on GitHub`} className="hover:text-zinc-900 dark:hover:text-zinc-100">
-                        <FaGithub className="h-4 w-4" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-                <p className={`flex-1 font-mono text-sm leading-relaxed ${muted}`}>{p.desc}</p>
-                <Tags tags={p.tags} />
+                <ProjectBody p={p} />
               </div>
             ))}
           </div>

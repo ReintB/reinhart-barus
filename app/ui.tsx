@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
-import { ArrowUp, Moon, Search, Sun } from "lucide-react";
+import { ArrowUp, Menu, Moon, Search, Sun, X } from "lucide-react";
 
 export type CommandItem = { label: string; group: string; href: string };
 
@@ -20,6 +20,51 @@ export function ThemeToggle() {
       <Sun className="h-4 w-4 dark:hidden" />
       <Moon className="hidden h-4 w-4 dark:block" />
     </button>
+  );
+}
+
+export function MobileNav({ items }: { items: { label: string; href: string }[] }) {
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const Icon = open ? X : Menu;
+  return (
+    <div className="lg:hidden">
+      <button
+        ref={button}
+        type="button"
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        aria-controls="mobile-nav"
+        onClick={() => setOpen(!open)}
+        className="-mr-2 flex h-10 w-10 items-center justify-center rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800"
+      >
+        <Icon className="h-5 w-5" />
+      </button>
+      <nav
+        id="mobile-nav"
+        aria-label="Mobile"
+        hidden={!open}
+        className="absolute inset-x-0 top-full border-y border-(--line) bg-white dark:bg-zinc-950"
+      >
+        {items.map((i) => (
+          <a key={i.href} href={i.href} onClick={() => setOpen(false)} className="block border-b border-(--line) px-5 py-3.5 last:border-b-0 hover:bg-zinc-500/10">
+            {i.label}
+          </a>
+        ))}
+      </nav>
+    </div>
   );
 }
 
@@ -100,8 +145,8 @@ export function CommandMenu({ items }: { items: CommandItem[] }) {
       >
         <Search className="h-4 w-4" />
         <span className="sr-only">Search</span>
-        <kbd className="rounded bg-zinc-100 px-1.5 font-mono text-xs dark:bg-zinc-800">Ctrl</kbd>
-        <kbd className="rounded bg-zinc-100 px-1.5 font-mono text-xs dark:bg-zinc-800">K</kbd>
+        <kbd className="rounded bg-zinc-100 px-1.5 font-mono text-xs max-lg:hidden dark:bg-zinc-800">Ctrl</kbd>
+        <kbd className="rounded bg-zinc-100 px-1.5 font-mono text-xs max-lg:hidden dark:bg-zinc-800">K</kbd>
       </button>
 
       <dialog
