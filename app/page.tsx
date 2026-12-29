@@ -7,6 +7,7 @@ import {
 } from "react-icons/si";
 import type { IconType } from "react-icons";
 import { achievements, cv, education, email, experiences, github, instagram, linkedin, nav, projects, youtube, type Entry, type Project } from "./data";
+import { Contributions, type Day } from "./contributions";
 import { Ruler } from "./ruler";
 import { CommandMenu, MobileNav, ScrollToTop, ThemeToggle, type CommandItem } from "./ui";
 
@@ -133,7 +134,27 @@ function ProjectBody({ p }: { p: Project }) {
   );
 }
 
-export default function Home() {
+async function getContributions(): Promise<Day[] | null> {
+  try {
+    const res = await fetch("https://github-contributions-api.jogruber.de/v4/ReintB?y=last", {
+      next: { revalidate: 21600 },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const { contributions } = await res.json();
+    const valid =
+      Array.isArray(contributions) &&
+      contributions.length > 0 &&
+      contributions.every((d) => !Number.isNaN(Date.parse(d?.date)) && Number.isInteger(d.count) && d.level >= 0 && d.level <= 4);
+    return valid ? contributions : null;
+  } catch {
+    return null;
+  }
+}
+
+export default async function Home() {
+  const contributions = await getContributions();
+
   return (
     <div className="relative isolate min-h-screen overflow-x-clip bg-white text-zinc-900 selection:bg-zinc-200 xl:pt-6 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:bg-zinc-800">
       <div aria-hidden className="backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden print:hidden" />
@@ -205,9 +226,13 @@ export default function Home() {
         </Section>
 
         <Section id="github" title="GitHub Contributions.">
-          <a href={github} {...ext} className="block overflow-x-auto">
-            <Image src="https://ghchart.rshah.org/ReintB" alt="ReintB GitHub contribution graph" width={720} height={112} unoptimized className="h-auto w-full min-w-160 grayscale transition-[filter] duration-500 hover:grayscale-0 dark:hue-rotate-180 dark:invert" />
-          </a>
+          {contributions ? (
+            <Contributions days={contributions} />
+          ) : (
+            <a href={github} {...ext} className="block overflow-x-auto">
+              <Image src="https://ghchart.rshah.org/ReintB" alt="ReintB GitHub contribution graph" width={720} height={112} unoptimized className="h-auto w-full min-w-160 grayscale transition-[filter] duration-500 hover:grayscale-0 dark:hue-rotate-180 dark:invert" />
+            </a>
+          )}
         </Section>
 
         <Section id="achievements" title="Certifications & Achievements." count={achievements.length} flush>
