@@ -79,7 +79,8 @@ function Tags({ tags }: { tags: string[] }) {
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-white xl:pt-6 text-zinc-900 selection:bg-zinc-200 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:bg-zinc-800">
+    <div className="relative isolate min-h-screen overflow-x-clip bg-white xl:pt-6 text-zinc-900 selection:bg-zinc-200 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:bg-zinc-800">
+      <div aria-hidden className="backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden print:hidden" />
       <Ruler />
       <Row className="sticky top-0 z-20 xl:top-6 bg-white/80 backdrop-blur dark:bg-zinc-950/80" inner="flex items-center justify-between px-5 py-4">
         <a href="#" className="font-medium">@reinhartb</a>
@@ -168,9 +169,9 @@ export default function Home() {
         </Section>
 
         <Section id="projects" title="Projects." count={projects.length} flush>
-          <div className="grid gap-px bg-(--line) sm:grid-cols-2">
+          <div className="grid sm:grid-cols-2">
             {projects.map((p) => (
-              <div key={p.title} data-measure className="flex flex-col gap-3 bg-white p-5 transition-colors hover:bg-zinc-50 dark:bg-zinc-950 dark:hover:bg-zinc-900/60">
+              <div key={p.title} data-measure className="flex flex-col gap-3 border-b border-(--line) p-5 transition-colors hover:bg-zinc-500/5 sm:odd:border-r">
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="font-semibold">{p.title}</h3>
                   <div className="flex gap-2 text-zinc-500">
@@ -191,7 +192,7 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <a href={github} {...ext} className="flex items-center justify-center gap-1 border-t border-(--line) p-4 font-mono text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+          <a href={github} {...ext} className="flex items-center justify-center gap-1 -mt-px border-t border-(--line) p-4 font-mono text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
             More on GitHub <ArrowUpRight className="h-4 w-4" />
           </a>
         </Section>

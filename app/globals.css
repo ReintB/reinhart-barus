@@ -11,12 +11,18 @@
   --line: #e4e4e7;
   --tick: #a1a1aa;
   --measure: #2563eb;
+  --smoke: 24 24 27;
+  --smoke-strength: 0.08;
+  --color-zinc-500: #67676f;
 }
 
 .dark {
-  --line: #27272a;
+  --line: #36363b;
   --tick: #52525b;
   --measure: #3b82f6;
+  --smoke: 228 228 231;
+  --smoke-strength: 0.13;
+  --color-zinc-500: #8e8e98;
   color-scheme: dark;
 }
 
@@ -26,6 +32,28 @@ html {
 
 body {
   font-family: var(--font-sans), sans-serif;
+}
+
+.backdrop::before,
+.backdrop::after {
+  content: "";
+  position: absolute;
+}
+.backdrop::before {
+  inset: -25%;
+  --puff: rgb(var(--smoke) / var(--smoke-strength)), transparent 70%;
+  background:
+    radial-gradient(38% 16% at 24% 32%, var(--puff)),
+    radial-gradient(14% 34% at 72% 30%, var(--puff)),
+    radial-gradient(30% 14% at 60% 62%, var(--puff)),
+    radial-gradient(16% 30% at 30% 74%, var(--puff)),
+    radial-gradient(24% 20% at 82% 76%, var(--puff));
+  transform: rotate(-14deg);
+}
+.backdrop::after {
+  inset: 0;
+  opacity: 0.12;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @utility bg-hatch {
@@ -73,12 +101,22 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .backdrop::before {
+    animation: drift 40s ease-in-out infinite alternate;
+  }
+
   @supports (animation-timeline: view()) {
     section .cross > * {
       animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 35%;
     }
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(6%, -5%) rotate(-4deg) scale(1.12);
   }
 }
 
