@@ -101,6 +101,18 @@ export type Project = { title: string; desc: string; tags: string[]; live?: stri
 
 export const projects: Project[] = [
   {
+    title: "Jadwal Misa Gereja Katolik",
+    desc: "A volunteer redesign prototype for jadwalmisa.id that helps Catholics in Indonesia find Mass schedules by church name, province, or city.",
+    tags: ["Next.js", "Vercel"],
+    live: "https://jadwalmisagerejakatolikindonesia.vercel.app/",
+  },
+  {
+    title: "KJA Lentera Neraca",
+    desc: "A concept website for a fictional accounting firm, with an interactive simulation that shows how each receipt changes the income statement and balance sheet.",
+    tags: ["Next.js", "Vercel"],
+    live: "https://kantorjasaakuntan.vercel.app/",
+  },
+  {
     title: "Patra Energy Solution",
     desc: "A company website for an Indonesian oil & gas training provider, presenting its public and in-house training programs with easy contact via WhatsApp.",
     tags: ["Next.js", "Vercel"],
