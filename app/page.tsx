@@ -106,9 +106,9 @@ export default function Home() {
           <ul className={`list-disc space-y-2 pl-5 leading-relaxed marker:text-zinc-400 ${muted}`}>
             <li>I study Automation Engineering Technology at Diponegoro University, and I like turning the small hassles of campus life, from exam schedules to lab assignments, into tools that make things easier.</li>
             <li>I mostly build with Next.js and TypeScript, style with Tailwind CSS, and deploy on Vercel.</li>
-            <li>My work goes beyond the web too: for my Physics practical exam, I built a Smart Parking System hardware prototype.</li>
+            <li>My work goes beyond the web too: for my Physics practical exam, I built a Smart Parking System hardware prototype, and at university I compete in robotics, including a 3rd place finish at Elektro Expo POLINES 2026.</li>
             <li>I&apos;m a clear communicator who meets deadlines and works well with others, whether on projects or in student organizations.</li>
-            <li>Areas of interest: front-end and back-end development, UI/UX, AI, and machine learning.</li>
+            <li>I&apos;m working toward a career in automation. Areas of interest: robotics, automation, front-end and back-end development, UI/UX, AI, and machine learning.</li>
           </ul>
         </Section>
 
@@ -152,6 +152,11 @@ export default function Home() {
                   <div>
                     <h4>{e.title}</h4>
                     <p className="font-mono text-sm text-zinc-500">{e.org}</p>
+                    {e.points && (
+                      <ul className={`mt-3 list-disc space-y-1 pl-4 font-mono text-sm leading-relaxed marker:text-zinc-400 ${muted}`}>
+                        {e.points.map((p) => <li key={p}>{p}</li>)}
+                      </ul>
+                    )}
                   </div>
                   <p className="font-mono text-sm whitespace-nowrap text-zinc-500">{e.date}</p>
                 </div>

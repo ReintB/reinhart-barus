@@ -55,6 +55,10 @@ export const experiences: { org: string; date: string; roles: Role[] }[] = [
         title: "Junior Staff — Robotics, Program Division",
         meta: "Biro Arsybuana · May 2026 – Present",
         icon: Bot,
+        points: [
+          "Won 3rd Place in the Transporter Robot Competition (University Category) at Elektro Expo POLINES 2026.",
+          "Received the Best Presentation and Robot Showcase Award (Creative Robot Category) at Unlimited 2026.",
+        ],
         tags: ["Robotics", "Program Planning"],
       },
     ],
@@ -62,22 +66,35 @@ export const experiences: { org: string; date: string; roles: Role[] }[] = [
 ];
 
 export const achievements = [
+  { title: "3rd Place — Transporter Robot Competition, Elektro Expo POLINES", date: "2026", icon: Trophy },
+  { title: "Best Presentation and Robot Showcase Award — Creative Robot Category, Unlimited", date: "2026", icon: Trophy },
   { title: "LKMM-TD Sekolah Vokasi Undip", date: "2026", icon: Award },
   { title: "Leadership Training", date: "2026", icon: Award },
   { title: "LKMM-PD HIMATRO SV Undip", date: "2025", icon: Award },
   { title: "Participant — The Ace 2024 UI/UX Competition", date: "Sep 2024", icon: Award },
-  { title: "1st Place — Startup (UI/UX) & Business Model Canvas (BMC) Competition", date: "Apr 2024", icon: Trophy },
+  { title: "1st Place — Startup (UI/UX) & Business Model Canvas (BMC) Competition, Yayasan Salib Suci", date: "Apr 2024", icon: Trophy },
+  { title: "Beyond Success — Leadership & Personal Development", date: "Nov 2023 – Feb 2024", icon: Award },
   { title: "Financial Literacy for High School Students in Bandung", date: "Jun 2023", icon: Award },
+  { title: "Dicoding — Programming Basics, HTML, CSS & JavaScript", date: "May 2021 – Sep 2022", icon: Award },
   { title: "IT Preneur Education", date: "Jun 2022", icon: Award },
 ];
 
-export const education = [
+export const education: { title: string; org: string; date: string; points?: string[] }[] = [
   {
     title: "Applied Bachelor in Automation Engineering Technology",
     org: "Diponegoro University",
     date: "Aug 2025 – Present",
   },
-  { title: "High School Diploma", org: "SMA Santa Maria 1 Bandung", date: "Jul 2022 – Jul 2025" },
+  {
+    title: "High School Diploma",
+    org: "SMA Santa Maria 1 Bandung",
+    date: "Jul 2022 – Jul 2025",
+    points: [
+      "Focus subjects: Advanced Mathematics, Advanced English, Physics, Informatics, and Economics.",
+      "Assistant for the Coding and AI/Machine Learning extracurricular.",
+      "Head of the school bazaar at the English Talent Championship (ETC).",
+    ],
+  },
 ];
 
 export type Project = { title: string; desc: string; tags: string[]; live?: string; repo?: string };
