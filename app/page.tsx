@@ -7,6 +7,7 @@ import {
 } from "react-icons/si";
 import type { IconType } from "react-icons";
 import { achievements, education, email, experiences, github, instagram, linkedin, nav, projects, youtube } from "./data";
+import { Ruler } from "./ruler";
 import { CommandMenu, ScrollToTop, ThemeToggle, type CommandItem } from "./ui";
 
 const stack: { group: string; items: [string, IconType][] }[] = [
@@ -50,7 +51,7 @@ function Row({ children, className = "", inner = "" }: { children?: React.ReactN
 
 function Section({ id, title, count, flush, children }: { id: string; title: string; count?: number; flush?: boolean; children: React.ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-16">
+    <section id={id} className="scroll-mt-16 xl:scroll-mt-22">
       <Row inner="bg-hatch h-4" />
       <Row inner="px-5 py-1">
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -78,8 +79,9 @@ function Tags({ tags }: { tags: string[] }) {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white text-zinc-900 selection:bg-zinc-200 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:bg-zinc-800">
-      <Row className="sticky top-0 z-20 bg-white/80 backdrop-blur dark:bg-zinc-950/80" inner="flex items-center justify-between px-5 py-4">
+    <div className="relative min-h-screen overflow-x-clip bg-white xl:pt-6 text-zinc-900 selection:bg-zinc-200 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:bg-zinc-800">
+      <Ruler />
+      <Row className="sticky top-0 z-20 xl:top-6 bg-white/80 backdrop-blur dark:bg-zinc-950/80" inner="flex items-center justify-between px-5 py-4">
         <a href="#" className="font-medium">@reinhartb</a>
         <div className="flex items-center gap-4">
           <nav className="hidden gap-4 lg:flex">
@@ -168,7 +170,7 @@ export default function Home() {
         <Section id="projects" title="Projects." count={projects.length} flush>
           <div className="grid gap-px bg-(--line) sm:grid-cols-2">
             {projects.map((p) => (
-              <div key={p.title} className="flex flex-col gap-3 bg-white p-5 transition-colors hover:bg-zinc-50 dark:bg-zinc-950 dark:hover:bg-zinc-900/60">
+              <div key={p.title} data-measure className="flex flex-col gap-3 bg-white p-5 transition-colors hover:bg-zinc-50 dark:bg-zinc-950 dark:hover:bg-zinc-900/60">
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="font-semibold">{p.title}</h3>
                   <div className="flex gap-2 text-zinc-500">
@@ -203,7 +205,7 @@ export default function Home() {
         <Section id="achievements" title="Certifications & Achievements." count={achievements.length} flush>
           <ul>
             {achievements.map((a) => (
-              <li key={a.title} className="flex items-center justify-between gap-4 border-b border-(--line) p-5 last:border-b-0">
+              <li key={a.title} data-measure className="flex items-center justify-between gap-4 border-b border-(--line) p-5 last:border-b-0">
                 <span className="flex items-center gap-3">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-(--line)">
                     <a.icon className="h-4 w-4 text-zinc-500" />

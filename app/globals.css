@@ -9,10 +9,14 @@
 
 :root {
   --line: #e4e4e7;
+  --tick: #a1a1aa;
+  --measure: #2563eb;
 }
 
 .dark {
   --line: #27272a;
+  --tick: #52525b;
+  --measure: #3b82f6;
   color-scheme: dark;
 }
 
@@ -31,6 +35,20 @@ body {
 @utility bg-dots {
   background-image: radial-gradient(var(--line) 1px, transparent 1px);
   background-size: 16px 16px;
+}
+
+@utility ruler-x {
+  background:
+    linear-gradient(90deg, var(--tick) 1px, transparent 1px) 0 100% / 100px 8px repeat-x,
+    linear-gradient(90deg, var(--tick) 1px, transparent 1px) 0 100% / 50px 6px repeat-x,
+    linear-gradient(90deg, var(--tick) 1px, transparent 1px) 0 100% / 10px 3px repeat-x;
+}
+
+@utility ruler-y {
+  background:
+    linear-gradient(var(--tick) 1px, transparent 1px) 100% 0 / 8px 100px repeat-y,
+    linear-gradient(var(--tick) 1px, transparent 1px) 100% 0 / 6px 50px repeat-y,
+    linear-gradient(var(--tick) 1px, transparent 1px) 100% 0 / 3px 10px repeat-y;
 }
 
 .cross::before,
